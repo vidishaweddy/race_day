@@ -1,0 +1,84 @@
+<div class="mb-6">
+  <div class="flex justify-between items-center">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-800 mb-2"><%= @race.name %></h1>
+      <div class="text-gray-600">
+        <% if @race.completed? %>
+          <span class="text-green-700 font-medium"><%= t('races.index.completed') %></span>
+        <% else %>
+          <span class="text-yellow-700 font-medium"><%= t('races.index.pending') %></span>
+        <% end %>
+        • <%= @participants.count %> <%= t('races.show.participants_count') %>
+      </div>
+    </div>
+    <div class="flex space-x-2">
+      <% if @race.pending? %>
+        <%= link_to t('races.show.enter_results'), results_race_path(@race), class: "bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded" %>
+      <% end %>
+      <% unless @race.completed? %>
+        <%= link_to t('races.show.edit'), edit_race_path(@race), class: "bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded" %>
+      <% end %>
+      <%= link_to t('races.show.back'), races_path, class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded" %>
+    </div>
+  </div>
+</div>
+
+<% if @race.completed? %>
+  <div class="bg-white rounded shadow mb-6">
+    <div class="bg-blue-50 border-b px-6 py-3">
+      <h2 class="text-lg font-semibold text-gray-800"><%= t('races.show.results_title') %></h2>
+    </div>
+    <div class="p-6">
+      <table class="min-w-full border-collapse">
+        <thead class="border-b-2 border-gray-300">
+          <tr>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.show.place') %></th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.show.student') %></th>
+            <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.show.lane') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @race.results_by_place.each_with_index do |participant, index| %>
+            <tr class="<%= index.even? ? 'bg-white' : 'bg-gray-50' %>">
+              <td class="px-4 py-3 font-bold text-blue-600 border border-gray-300"><%= participant.final_place %></td>
+              <td class="px-4 py-3 border border-gray-300"><%= participant.student.name %></td>
+              <td class="px-4 py-3 border border-gray-300"><%= participant.lane %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% end %>
+
+<div class="bg-white rounded shadow">
+  <div class="bg-blue-50 border-b px-6 py-3">
+    <h2 class="text-lg font-semibold text-gray-800"><%= t('races.show.lane_assignments') %></h2>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="min-w-full border-collapse">
+      <thead class="border-b-2 border-gray-300 bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.show.lane') %></th>
+          <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.show.student_name') %></th>
+          <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.show.final_place') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @participants.sort_by(&:lane).each_with_index do |participant, index| %>
+          <tr class="<%= index.even? ? 'bg-white' : 'bg-gray-50' %> hover:bg-blue-50">
+            <td class="px-6 py-4 font-bold text-blue-600 border border-gray-300"><%= participant.lane %></td>
+            <td class="px-6 py-4 border border-gray-300"><%= participant.student.name %></td>
+            <td class="px-6 py-4 border border-gray-300">
+              <% if participant.final_place %>
+                <span class="font-bold text-green-600"><%= participant.final_place %></span>
+              <% else %>
+                <span class="text-gray-400">-</span>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

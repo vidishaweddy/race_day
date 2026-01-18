@@ -1,0 +1,55 @@
+<div class="mb-6">
+  <div class="flex justify-between items-center">
+    <h1 class="text-3xl font-bold text-gray-800"><%= t('races.index.title') %></h1>
+    <%= link_to t('races.index.new_race'), new_race_path, class: "bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded" %>
+  </div>
+</div>
+
+<% if @races.empty? %>
+  <div class="bg-white rounded shadow p-8 text-center">
+    <p class="text-gray-600"><%= t('races.index.no_races') %></p>
+  </div>
+<% else %>
+  <div class="bg-white rounded shadow overflow-hidden">
+    <table class="min-w-full border-collapse">
+      <thead class="bg-gray-100 border-b-2 border-gray-300">
+        <tr>
+          <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.index.race_name') %></th>
+          <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.index.participants') %></th>
+          <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.index.status') %></th>
+          <th class="px-6 py-3 text-center text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.index.actions') %></th>
+        </tr>
+      </thead>
+      <tbody class="bg-white">
+        <% @races.each_with_index do |race, index| %>
+          <tr class="<%= index.even? ? 'bg-white' : 'bg-gray-50' %> hover:bg-blue-50">
+            <td class="px-6 py-4 border border-gray-300">
+              <%= link_to race.name, race_path(race), class: "text-blue-600 hover:text-blue-800 font-medium" %>
+            </td>
+            <td class="px-6 py-4 text-center border border-gray-300">
+              <%= race.students.count %>
+            </td>
+            <td class="px-6 py-4 text-center border border-gray-300">
+              <% if race.completed? %>
+                <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded"><%= t('races.index.completed') %></span>
+              <% else %>
+                <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded"><%= t('races.index.pending') %></span>
+              <% end %>
+            </td>
+            <td class="px-6 py-4 text-center border border-gray-300">
+              <div class="flex justify-evenly items-center">
+                <%= link_to t('races.index.view'), race_path(race), class: "text-blue-600 hover:text-blue-800 text-sm h-6 flex items-center" %>
+                <% unless race.completed? %>
+                  <%= link_to t('races.index.edit'), edit_race_path(race), class: "text-gray-600 hover:text-gray-800 text-sm h-6 flex items-center" %>
+                <% end %>
+                <%= button_to t('races.index.delete'), race_path(race), method: :delete, 
+                    data: { turbo_confirm: t('races.index.delete_confirm') }, 
+                    class: "text-red-600 hover:text-red-800 text-sm h-6 flex items-center" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

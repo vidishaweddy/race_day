@@ -1,0 +1,16 @@
+<tr class="participant-row hover:bg-blue-50">
+  <td class="px-4 py-3 border border-gray-300">
+    <%= form.number_field :lane, class: "w-20 px-2 py-1 border border-gray-300 rounded text-center focus:outline-none focus:border-blue-500", min: 1, placeholder: "#" %>
+  </td>
+  <td class="px-4 py-3 border border-gray-300">
+    <%= form.collection_select :student_id, students, :id, :name, 
+        { prompt: "Select student", selected: form.object.student_id }, 
+        { class: "w-full px-3 py-1 border border-gray-300 rounded focus:outline-none focus:border-blue-500" } %>
+  </td>
+  <td class="px-4 py-3 text-center border border-gray-300">
+    <%= form.hidden_field :_destroy %>
+    <button type="button" class="remove-participant text-red-600 hover:text-red-800 text-sm">
+      Remove
+    </button>
+  </td>
+</tr>

@@ -1,0 +1,101 @@
+en:
+  activerecord:
+    errors:
+      models:
+        race:
+          attributes:
+            base:
+              minimum_participants: "A race must have at least 2 participants"
+              invalid_places_sequence: "Final places must be sequential starting from 1 (e.g., 1,2,2,4 or 1,1,3,4,5)"
+              duplicate_lane: "Cannot assign the same lane to different students"
+              duplicate_student: "Cannot assign the same student to multiple lanes"
+              duplicate_entry: "A duplicate entry was detected"
+  
+  races:
+    index:
+      title: "Races"
+      new_race: "+ New Race"
+      no_races: "No races found. Create your first race!"
+      race_name: "Race Name"
+      participants: "Participants"
+      status: "Status"
+      actions: "Actions"
+      completed: "Completed"
+      pending: "Pending"
+      view: "View"
+      edit: "Edit"
+      delete: "Delete"
+      delete_confirm: "Delete this race?"
+    show:
+      participants_count: "participants"
+      enter_results: "Enter Results"
+      edit: "Edit"
+      back: "← Back"
+      results_title: "Results"
+      place: "Place"
+      student: "Student"
+      lane: "Lane"
+      lane_assignments: "Lane Assignments"
+      student_name: "Student Name"
+      final_place: "Final Place"
+    new:
+      title: "Create New Race"
+      subtitle: "Enter race details and assign students to lanes"
+      errors_title: "Please correct the following errors:"
+      participant_error: "Participant %{index}: %{message}"
+      race_info: "Race Information"
+      race_name: "Race Name *"
+      race_name_placeholder: "e.g., 100m Dash - Heat 1"
+      race_date: "Race Date & Time"
+      lane_assignments: "Lane Assignments"
+      lane_number: "Lane #"
+      student_name: "Student Name"
+      action: "Action"
+      add_participant: "+ Add Participant"
+      cancel: "Cancel"
+      create_race: "Create Race"
+      select_student: "Select student"
+      remove: "Remove"
+      lane_placeholder: "#"
+    edit:
+      title: "Edit Race"
+      subtitle: "Update race details and lane assignments"
+      update_race: "Update Race"
+    results:
+      title: "Enter Results"
+      back: "← Back to Race"
+      guidelines_title: "Guidelines:"
+      guideline_1: "• Places must be sequential (1, 2, 3, 4...)"
+      guideline_2: "• Ties are allowed (e.g., 1, 1, 3 or 1, 2, 2, 4)"
+      guideline_3: "• After a tie, skip the number of tied positions"
+      enter_placements: "Enter Final Placements"
+      lane: "Lane"
+      student_name: "Student Name"
+      final_place: "Final Place"
+      place_placeholder: "Place"
+      cancel: "Cancel"
+      save_results: "Save Results"
+    create:
+      success: "Race was successfully created."
+    update:
+      success: "Race was successfully updated."
+    update_results:
+      success: "Results were successfully updated."
+    destroy:
+      success: "Race was successfully deleted."
+  
+  students:
+    index:
+      title: "Students"
+      subtitle: "Manage students participating in races"
+      add_new: "Add New Student"
+      errors_title: "Please correct the following errors:"
+      student_name: "Student Name *"
+      name_placeholder: "Enter student name"
+      add_student: "Add Student"
+      all_students: "All Students (%{count})"
+      no_students: "No students yet. Add your first student!"
+      name: "Name"
+      races: "Races"
+    create:
+      success: "Student was successfully created."

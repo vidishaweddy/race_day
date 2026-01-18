@@ -1,0 +1,61 @@
+<div class="mb-6">
+  <div class="flex justify-between items-center">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-800"><%= t('races.results.title') %></h1>
+      <p class="text-gray-600 mt-1"><%= @race.name %></p>
+    </div>
+    <%= link_to t('races.results.back'), @race, class: "text-blue-600 hover:text-blue-800" %>
+  </div>
+</div>
+
+<div class="bg-blue-50 border border-blue-200 p-4 mb-6 rounded">
+  <p class="font-semibold text-gray-800 mb-2"><%= t('races.results.guidelines_title') %></p>
+  <ul class="text-sm text-gray-700 space-y-1">
+    <li><%= t('races.results.guideline_1') %></li>
+    <li><%= t('races.results.guideline_2') %></li>
+    <li><%= t('races.results.guideline_3') %></li>
+  </ul>
+</div>
+
+<div class="bg-white rounded shadow">
+  <%= form_with(model: @race, url: update_results_race_path(@race), method: :patch, local: true) do |form| %>
+    <div class="bg-blue-50 border-b px-6 py-3">
+      <h2 class="text-lg font-semibold text-gray-800"><%= t('races.results.enter_placements') %></h2>
+    </div>
+    
+    <div class="p-6">
+      <table class="min-w-full border-collapse">
+        <thead class="border-b-2 border-gray-300 bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.results.lane') %></th>
+            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.results.student_name') %></th>
+            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700 border border-gray-300"><%= t('races.results.final_place') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @participants.each_with_index do |participant, index| %>
+            <%= fields_for "race[race_participants_attributes][#{index}]", participant do |participant_fields| %>
+              <tr class="hover:bg-blue-50">
+                <td class="px-6 py-4 font-bold text-blue-600 border border-gray-300"><%= participant.lane %></td>
+                <td class="px-6 py-4 border border-gray-300"><%= participant.student.name %></td>
+                <td class="px-6 py-4 border border-gray-300">
+                  <%= participant_fields.hidden_field :id %>
+                  <%= participant_fields.number_field :final_place, 
+                      class: "w-24 px-3 py-2 border border-gray-300 rounded focus:border-blue-500 focus:outline-none", 
+                      min: 1, 
+                      value: participant.final_place,
+                      placeholder: t('races.results.place_placeholder') %>
+                </td>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bg-gray-50 px-6 py-4 border-t flex justify-end space-x-3">
+      <%= link_to t('races.results.cancel'), @race, class: "bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded" %>
+      <%= form.submit t('races.results.save_results'), class: "bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded" %>
+    </div>
+  <% end %>
+</div>
