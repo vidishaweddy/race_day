@@ -48,7 +48,7 @@ RSpec.describe StudentsController, type: :controller do
 
       it "renders the index template" do
         post :create, params: invalid_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
 

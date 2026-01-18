@@ -21,7 +21,7 @@ class RacesController < ApplicationController
       redirect_to @race, notice: I18n.t('races.create.success')
     else
       @students = Student.all.order(:name)
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -42,7 +42,7 @@ class RacesController < ApplicationController
       available_students = Student.available_for_race(@race).order(:name)
       assigned_students = Student.where(id: assigned_student_ids).order(:name)
       @students = (available_students + assigned_students).uniq.sort_by(&:name)
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -66,7 +66,7 @@ class RacesController < ApplicationController
       @participants = @race.race_participants.includes(:student).ordered_by_lane
       validator.errors.each { |error| @race.errors.add(:base, error) }
       flash.now[:alert] = @race.errors.full_messages.join(', ')
-      render :results, status: :unprocessable_entity
+      render :results, status: :unprocessable_content
     end
   end
 

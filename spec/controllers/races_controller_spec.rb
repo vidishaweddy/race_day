@@ -94,7 +94,7 @@ RSpec.describe RacesController, type: :controller do
 
       it "renders the new template" do
         post :create, params: invalid_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
 
@@ -210,7 +210,7 @@ RSpec.describe RacesController, type: :controller do
 
       it "renders the edit template" do
         patch :update, params: invalid_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
 
@@ -239,7 +239,7 @@ RSpec.describe RacesController, type: :controller do
 
       it "does not allow duplicate lanes" do
         patch :update, params: duplicate_lane_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(assigns(:race).errors[:base]).to include(I18n.t('activerecord.errors.models.race.attributes.base.duplicate_lane'))
       end
     end
@@ -268,7 +268,7 @@ RSpec.describe RacesController, type: :controller do
 
       it "does not allow duplicate students" do
         patch :update, params: duplicate_student_params
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(assigns(:race).errors[:base]).to include(I18n.t('activerecord.errors.models.race.attributes.base.duplicate_student'))
       end
     end
@@ -306,7 +306,6 @@ RSpec.describe RacesController, type: :controller do
 
       it "redirects to the race" do
         patch :update_results, params: valid_results
-        pp race.errors.full_messages
         expect(response).to redirect_to(race)
         expect(flash[:notice]).to eq(I18n.t('races.update_results.success'))
       end
@@ -335,7 +334,7 @@ RSpec.describe RacesController, type: :controller do
 
       it "renders the results template with error" do
         patch :update_results, params: invalid_results
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(flash.now[:alert]).to include(I18n.t('activerecord.errors.models.race.attributes.base.invalid_places_sequence'))
       end
     end
@@ -407,7 +406,7 @@ RSpec.describe RacesController, type: :controller do
           race.reload
         }.not_to change { race.race_participants.pluck(:final_place) }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
 
       it "adds validator errors to race errors" do

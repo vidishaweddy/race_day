@@ -136,29 +136,29 @@ docker-compose logs -f db
 
 ### Run All Tests
 ```bash
-docker-compose run --rm web bundle exec rspec
+docker-compose run --rm -e RAILS_ENV=test web bundle exec rspec
 ```
 
 ### Run Specific Test File
 ```bash
-docker-compose run --rm web bundle exec rspec spec/models/race_spec.rb
+docker-compose run --rm -e RAILS_ENV=test web bundle exec rspec spec/models/race_spec.rb
 ```
 
 ### Run Specific Test
 ```bash
-docker-compose run --rm web bundle exec rspec spec/models/race_spec.rb:10
+docker-compose run --rm -e RAILS_ENV=test web bundle exec rspec spec/models/race_spec.rb:10
 ```
 
 ### Run Tests by Type
 ```bash
 # Model tests only
-docker-compose run --rm web bundle exec rspec spec/models
+docker-compose run --rm -e RAILS_ENV=test web bundle exec rspec spec/models
 
 # Controller tests only
-docker-compose run --rm web bundle exec rspec spec/controllers
+docker-compose run --rm -e RAILS_ENV=test web bundle exec rspec spec/controllers
 
 # Service tests only
-docker-compose run --rm web bundle exec rspec spec/services
+docker-compose run --rm -e RAILS_ENV=test web bundle exec rspec spec/services
 ```
 
 ### View Code Coverage

@@ -15,7 +15,7 @@ class StudentsController < ApplicationController
       redirect_to students_path, notice: I18n.t('students.create.success')
     else
       @students = Student.all.order(:name)
-      render :index, status: :unprocessable_entity
+      render :index, status: :unprocessable_content
     end
   end
 
